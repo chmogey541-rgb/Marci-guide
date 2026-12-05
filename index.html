@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOTA 2 META | MONOCHROME</title>
+    <style>
+        body {
+            background-color: #050505;
+            background-image: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.1) 0%, transparent 60%), linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 25px 25px, 25px 25px;
+            color: #e0e0e0; font-family: 'Courier New', monospace; line-height: 1.5; padding: 15px; max-width: 800px; margin: 0 auto; text-shadow: 0 0 5px rgba(255, 255, 255, 0.4);
+        }
+        body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 9999; box-shadow: inset 0 0 120px rgba(255, 255, 255, 0.2); animation: p 3s infinite alternate; }
+        @keyframes p { 0% { box-shadow: inset 0 0 50px rgba(255, 255, 255, 0.1); } 100% { box-shadow: inset 0 0 120px rgba(255, 255, 255, 0.3); } }
+        
+        h1 { color: #fff; text-align: center; font-size: 24px; text-transform: uppercase; text-shadow: 0 0 10px #fff; }
+        h2 { color: #fff; border-bottom: 1px dashed #fff; text-transform: uppercase; text-shadow: 0 0 5px #fff; margin-top: 15px;}
+        ul { list-style: none; padding-left: 0; }
+        li { margin-bottom: 6px; padding-left: 18px; position: relative; font-size: 14px; }
+        li::before { content: "■"; position: absolute; left: 0; color: #fff; font-size: 10px; top: 5px; }
+
+        .main-buttons { display: flex; flex-direction: column; gap: 6px; margin-bottom: 15px; }
+        .btn { display: flex; justify-content: center; padding: 10px; border: 1px solid #fff; color: #fff; text-decoration: none; text-transform: uppercase; font-weight: bold; cursor: pointer; background: transparent; font-family: inherit; font-size: 13px; transition: 0.2s;}
+        .btn:hover { background: #fff; color: #000; box-shadow: 0 0 15px #fff; text-shadow: none; }
+        
+        .hero-nav { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 15px; max-height: 150px; overflow-y: auto; background: rgba(0,0,0,0.5); padding: 8px; border: 1px dashed #fff;}
+        .hero-nav button { padding: 5px 8px; background: transparent; color: #aaa; border: 1px solid #444; cursor: pointer; text-transform: uppercase; font-size: 11px; font-family: inherit;}
+        .hero-nav button:hover, .hero-nav button.active { background: #fff; color: #000; border-color: #fff; }
+        
+        .hero-image { display: block; max-width: 100%; border: 1px solid #fff; margin: 10px auto; filter: grayscale(100%) contrast(120%); }
+        .box { background: rgba(255, 255, 255, 0.05); padding: 12px; border-left: 3px solid #fff; margin-bottom: 12px; }
+        .footer { text-align: center; margin-top: 20px; font-size: 11px; color: #666; }
+    </style>
+</head>
+<body>
+
+    <div class="main-buttons">
+        <a href="https://t.me/dota2memipabi" target="_blank" class="btn">[ + ] ЗАЙТИ В ТГК [ + ]</a>
+        <a href="https://t.me/decrez1" target="_blank" class="btn">[ ! ] ГАЙД В ТГ @decrez1 [ ! ]</a>
+        <button class="btn" onclick="showPatch()">[ ! ] ПАТЧ 7.42 [ ! ]</button>
+    </div>
+
+    <div class="hero-nav" id="heroNav"></div>
+    <div id="content"></div>
+    <div class="footer">© 2024 DOTA 2 META // MONOCHROME</div>
+
+    <script>
+        const heroes = {
+            marci: { title: "Marci", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/marci.png", intro: "Универсальный герой.", pros: "Мобильность.", cons: "Нужен опыт.", build: ["2 ветки, танго", "Phase Boots, Helm", "BKB, Basher", "Satanic, Aghanim"], skills: ["1 ур: 2-й скилл", "2 ур: 1-й скилл", "3 ур: 3-й скилл", "4 ур: 1-й скилл", "5 ур: 1-й скилл (Максим)", "6 ур: Ульта"] },
+            invoker: { title: "Invoker", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/invoker.png", intro: "Самый сложный.", pros: "10 скиллов.", cons: "Сложный.", build: ["2 ветки, танго", "Midas, Travels", "Aghanim, BKB", "Octarine, Refresher"], skills: ["1 ур: Quas", "2 ур: Wex", "3 ур: Exort", "4 ур: Exort", "5 ур: Exort", "6 ур: Exort"] },
+            morphling: { title: "Morphling", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/morphling.png", intro: "Керри.", pros: "Выживаемость.", cons: "Сложный.", build: ["Slippers, танго", "Treads, Lance", "Ethereal, BKB", "Skadi, Satanic"], skills: ["1 ур: 1-й скилл", "2 ур: 2-й скилл", "3 ур: 1-й скилл", "4 ур: 2-й скилл", "5 ур: 1-й скилл", "6 ур: Ульта"] },
+            axe: { title: "Axe", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/axe.png", intro: "Танк.", pros: "Контроль.", cons: "Зависит от позиции.", build: ["2 ветки, танго", "Vanguard, Blink", "Blade Mail, BKB", "Aghanim, Heart"], skills: ["1 ур: 3-й скилл", "2 ур: 1-й скилл", "3 ур: 2-й скилл", "4 ур: 1-й скилл", "5 ур: 1-й скилл", "6 ур: Ульта"] },
+            huskar: { title: "Huskar", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/huskar.png", intro: "Агрессор.", pros: "Лейн.", cons: "Контроль.", build: ["2 ветки, танго", "Armlet, Phase", "BKB, Aghanim", "Satanic, Heart"], skills: ["1 ур: 2-й скилл", "2 ур: 3-й скилл", "3 ур: 1-й скилл", "4 ур: 3-й скилл", "5 ур: 3-й скилл", "6 ур: Ульта"] },
+            sven: { title: "Sven", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/sven.png", intro: "Керри.", pros: "Урон.", cons: "Контроль.", build: ["Quelling, танго", "MoM, Treads", "Echo, BKB", "Daedalus, Satanic"], skills: ["1 ур: 1-й скилл", "2 ур: 2-й скилл", "3 ур: 3-й скилл", "4 ур: 3-й скилл", "5 ур: 3-й скилл", "6 ур: Ульта"] },
+            ursa: { title: "Ursa", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/ursa.png", intro: "Керри.", pros: "Урон.", cons: "Кайт.", build: ["Quelling, танго", "Phase, Blink", "Diffusal, BKB", "Abyssal, Satanic"], skills: ["1 ур: 1-й скилл", "2 ур: 2-й скилл", "3 ур: 3-й скилл", "4 ур: 2-й скилл", "5 ур: 2-й скилл", "6 ур: Ульта"] },
+            medusa: { title: "Medusa", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/medusa.png", intro: "Керри.", pros: "Лейт.", cons: "Слабый лейн.", build: ["Wraith, танго", "Treads, Manta", "Skadi, BKB", "Butterfly, Satanic"], skills: ["1 ур: 1-й скилл", "2 ур: 2-й скилл", "3 ур: 3-й скилл", "4 ур: 2-й скилл", "5 ур: 2-й скилл", "6 ур: Ульта"] },
+            templar_assassin: { title: "Templar", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/templar_assassin.png", intro: "Убийца.", pros: "Урон.", cons: "Хрупкая.", build: ["Slippers, танго", "Treads, Blink", "Desolator, BKB", "Daedalus, Butterfly"], skills: ["1 ур: 1-й скилл", "2 ур: 2-й скилл", "3 ур: 3-й скилл", "4 ур: 1-й скилл", "5 ур: 1-й скилл", "6 ур: Ульта"] },
+            bristleback: { title: "Bristle", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/bristleback.png", intro: "Танк.", pros: "Выживаемость.", cons: "Чистый урон.", build: ["2 ветки, танго", "Vanguard, Phase", "Aghanim, BKB", "Heart, Shiva"], skills: ["1 ур: 1-й скилл", "2 ур: 2-й скилл", "3 ур: 3-й скилл", "4 ур: 1-й скилл", "5 ур: 1-й скилл", "6 ур: Ульта"] },
+            pudge: { title: "Pudge", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/pudge.png", intro: "Мясник.", pros: "Крюк.", cons: "Медленный.", build: ["2 ветки, танго", "Soul Ring, Phase", "Blink, Aghanim", "BKB, Heart"], skills: ["1 ур: 1-й скилл", "2 ур: 3-й скилл", "3 ур: 3-й скилл", "4 ур: 3-й скилл", "5 ур: 1-й скилл", "6 ур: Ульта"] },
+            antimage: { title: "Anti-Mage", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/antimage.png", intro: "Фармер.", pros: "Фарм.", cons: "Слабый лейн.", build: ["Quelling, танго", "BF, Treads", "Manta, Basher", "Abyssal, Butterfly"], skills: ["1 ур: 1-й скилл", "2 ур: 2-й скилл", "3 ур: 1-й скилл", "4 ур: 2-й скилл", "5 ур: 1-й скилл", "6 ур: Ульта"] },
+            sniper: { title: "Sniper", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/sniper.png", intro: "Снайпер.", pros: "Дальность.", cons: "Хрупкий.", build: ["Wraith, танго", "Treads, Lance", "Maelstrom, Manta", "Pike, Daedalus"], skills: ["1 ур: 1-й скилл", "2 ур: 2-й скилл", "3 ур: 1-й скилл", "4 ур: 2-й скилл", "5 ур: 1-й скилл", "6 ур: Ульта"] },
+            pa: { title: "PA", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/phantom_assassin.png", intro: "Убийца.", pros: "Урон.", cons: "Удача.", build: ["Slippers, танго", "BF, Treads", "Desolator, BKB", "Abyssal, Satanic"], skills: ["1 ур: 1-й скилл", "2 ур: 2-й скилл", "3 ур: 1-й скилл", "4 ур: 2-й скилл", "5 ур: 1-й скилл", "6 ур: Ульта"] },
+            zxcursed: { title: "zxcursed", img: "https://i.pinimg.com/736x/74/22/6a/74226a885c74b13d60d0e54e60eb56f1.jpg", intro: "Психопат с ножом.", pros: "Моральный урон.", cons: "Плакать хочется.", build: ["Наушники", "Включить фонк", "Достать нож", "Уничтожить всех"], skills: ["1 ур: Врубить фонк", "2 ур: Достать нож", "3 ур: Ульта (Крик)", "4-10 ур: Громкость", "11-14 ур: Таланты"] },
+            akuma: { title: "Akuma", img: "https://i.pinimg.com/736x/02/d3/7c/02d37c4c05d1bb5589bb2a5f75dd1b9e.jpg", intro: "Демон из темноты.", pros: "Сила.", cons: "Продал душу.", build: ["Катана", "Кровь", "Плащ тьмы", "Печать демона"], skills: ["1 ур: Удар из тени", "2 ур: Жажда крови", "3 ур: Прыжок демона", "4-10 ур: Тьма", "11-14 ур: Таланты"] }
+        };
+
+        const heroNav = document.getElementById('heroNav');
+        for (const key in heroes) {
+            const btn = document.createElement('button');
+            btn.id = 'btn-' + key; btn.innerText = heroes[key].title;
+            btn.onclick = () => changeHero(key); heroNav.appendChild(btn);
+        }
+
+        function changeHero(heroKey) {
+            const hero = heroes[heroKey];
+            document.querySelectorAll('.hero-nav button').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.getElementById('btn-' + heroKey); if (activeBtn) activeBtn.classList.add('active');
+
+            document.getElementById('content').innerHTML = `
+                <h1>${hero.title}</h1>
+                <img src="${hero.img}" class="hero-image">
+                <p>> ${hero.intro}</p>
+                <div class="box"><h2>Плюсы и минусы</h2><ul><li><span style="color:#fff">Плюсы:</span> ${hero.pros}</li><li><span style="color:#fff">Минусы:</span> ${hero.cons}</li></ul></div>
+                <div class="box"><h2>Что качать?</h2><ul>${hero.skills.map(s => `<li>${s}</li>`).join('')}</ul></div>
+                <div class="box"><h2>Что покупать?</h2><ul>${hero.build.map(b => `<li>${b}</li>`).join('')}</ul></div>
+            `;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showPatch() {
+            document.getElementById('content').innerHTML = `
+                <h1>ПАТЧ 7.42</h1>
+                <div class="box">
+                    <h2>Главные апы</h2>
+                    <ul><li>Marci: Урон с 3 скилла увеличен.</li><li>Invoker: Кулдаун ульты снижен.</li><li>Sven: Базовый урон +4.</li></ul>
+                    <h2>Главные нерфы</h2>
+                    <ul><li>Axe: Шанс пассивки снижен до 17%.</li><li>Huskar: Урон стрел снижен на 1 ур.</li></ul>
+                </div>
+            `;
+        }
+
+        changeHero('marci');
+    </script>
+</body>
+</html>
