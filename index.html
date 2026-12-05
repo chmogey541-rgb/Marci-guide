@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dota 2 Meta | DEAD INSIDE</title>
+    <style>
+        /* --- ДЕД ИНСАЙД ФОН --- */
+        body {
+            background-color: #050505;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(139, 0, 0, 0.4) 0%, transparent 60%),
+                linear-gradient(rgba(0, 0, 0, 0.8) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 0, 0, 0.8) 1px, transparent 1px);
+            background-size: 100% 100%, 20px 20px, 20px 20px;
+            color: #d1d1d1;
+            font-family: 'Courier New', Courier, monospace;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            min-height: 100vh;
+            text-shadow: 0 0 2px rgba(255, 255, 255, 0.3);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: 9999;
+            box-shadow: inset 0 0 150px rgba(139, 0, 0, 0.6);
+        }
+
+        h1 { color: #8b0000; text-align: center; font-size: 28px; text-transform: uppercase; letter-spacing: 2px; text-shadow: 0 0 10px #ff0000, 0 0 20px #8b0000; }
+        h2 { color: #a80000; border-bottom: 2px dashed #8b0000; padding-bottom: 5px; margin-top: 25px; text-transform: uppercase; }
+        .highlight { color: #ff0000; font-weight: bold; text-shadow: 0 0 5px red; }
+        
+        ul { list-style-type: none; padding-left: 0; }
+        li { margin-bottom: 10px; position: relative; padding-left: 20px;}
+        li::before { content: "†"; position: absolute; left: 0; color: #8b0000; font-weight: bold; }
+
+        .hero-image {
+            display: block; max-width: 100%; height: auto;
+            border-radius: 5px; margin: 20px auto;
+            border: 1px solid #8b0000; box-shadow: 0 0 20px rgba(139, 0, 0, 0.8);
+            filter: grayscale(80%) contrast(120%); transition: 0.3s;
+        }
+        .hero-image:hover { filter: grayscale(0%) contrast(100%); }
+
+        .build, .skills-block { background: rgba(10, 0, 0, 0.8); padding: 15px; border-radius: 5px; border-left: 3px solid #8b0000; margin-bottom: 20px; box-shadow: 0 0 15px rgba(139, 0, 0, 0.2); }
+
+        /* --- КНОПКИ --- */
+        .main-buttons { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+        .btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px; text-decoration: none; font-size: 16px; font-weight: bold; text-transform: uppercase; transition: 0.3s; border: 1px solid; cursor: pointer; background: #111; color: #d1d1d1; font-family: inherit; }
+        .tg-btn { border-color: #8b0000; color: #ff0000; box-shadow: 0 0 10px rgba(139, 0, 0, 0.5); }
+        .tg-btn:hover { background: #8b0000; color: #fff; box-shadow: 0 0 20px red; }
+        .personal-btn { border-color: #ff0000; color: #fff; }
+        .personal-btn:hover { background: #ff0000; color: #000; box-shadow: 0 0 20px #ff0000; }
+        .patch-btn { border-color: #f5a623; color: #f5a623; }
+        .patch-btn:hover { background: #f5a623; color: #000; box-shadow: 0 0 20px #f5a623; }
+
+        /* --- ФОТО В УГЛУ (КАК У ХАЛКА) --- */
+        .hulk-photo {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #8b0000;
+            box-shadow: 0 0 20px rgba(139, 0, 0, 0.8);
+            filter: grayscale(100%) contrast(120%);
+            z-index: 10000;
+            transition: transform 0.3s;
+        }
+        .hulk-photo:hover {
+            transform: scale(1.1) rotate(5deg);
+            filter: grayscale(0%) contrast(100%);
+            border-color: #ff0000;
+        }
+        @media (max-width: 768px) {
+            .hulk-photo { width: 80px; height: 80px; bottom: 15px; right: 15px; }
+        }
+
+        /* --- ПАНЕЛЬ УПРАВЛЕНИЯ --- */
+        .controls { display: flex; gap: 10px; margin-bottom: 20px; }
+        .search-input { flex: 1; padding: 12px; border-radius: 0px; border: 1px solid #8b0000; background: #000; color: #d1d1d1; font-size: 16px; outline: none; font-family: inherit; }
+        .search-input:focus { border-color: #ff0000; box-shadow: 0 0 10px red; }
+        .random-btn { padding: 12px 20px; background: #111; border: 1px solid #8b0000; color: #d1d1d1; font-weight: bold; cursor: pointer; text-transform: uppercase; }
+        .random-btn:hover { background: #8b0000; color: white; }
+
+        .hero-nav { display: none; flex-wrap: wrap; gap: 8px; background: rgba(0, 0, 0, 0.9); padding: 15px; border-radius: 5px; border: 1px dashed #8b0000; margin-bottom: 20px; }
+        .hero-nav.show { display: flex; }
+        .hero-nav button { padding: 8px 12px; background: transparent; color: #777; border: 1px solid #333; border-radius: 0px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.3s; text-transform: uppercase; }
+        .hero-nav button:hover, .hero-nav button.active { color: #ff0000; border-color: #8b0000; background: rgba(139, 0, 0, 0.2); box-shadow: 0 0 10px rgba(139, 0, 0, 0.5); }
+
+        .menu-toggle-btn { display: block; width: 100%; padding: 12px; background: #000; color: #ff0000; border: 1px solid #8b0000; font-weight: bold; cursor: pointer; margin-bottom: 10px; text-transform: uppercase; }
+        @media (min-width: 768px) { .hero-nav { display: flex; } .menu-toggle-btn { display: none; } }
+        .footer { text-align: center; margin-top: 50px; color: #555; font-size: 12px; font-family: monospace; padding-bottom: 100px;}
+    </style>
+</head>
+<body>
+
+    <!-- ФОТО В УГЛУ -->
+    <img src="https://i.ibb.co/3k7R2sB/photo.jpg" alt="Hulk" class="hulk-photo">
+
+    <div class="main-buttons">
+        <a href="https://t.me/dota2memipabi" target="_blank" class="btn tg-btn">
+            [ + ] ЗАЙТИ В ТГК С МЕМАМИ [ + ]
+        </a>
+        <a href="https://t.me/decrez1" target="_blank" class="btn personal-btn">
+            [ ! ] ЗАКАЗАТЬ ПОЛНЫЙ ГАЙД В ТГ @decrez1 [ ! ]
+        </a>
+        <!-- НОВАЯ КНОПКА ПАТЧА -->
+        <button class="btn patch-btn" onclick="showPatch()">
+            [ ! ] ЧТО НОВОГО В ПАТЧЕ 7.42 [ ! ]
+        </button>
+    </div>
+
+    <button class="menu-toggle-btn" onclick="toggleMenu()">Выбрать жертву...</button>
+    <div class="hero-nav" id="heroNav"></div>
+
+    <div class="controls">
+        <input type="text" id="searchInput" class="search-input" placeholder="Поиск..." onkeyup="filterHeroes()">
+        <button class="random-btn" onclick="randomHero()">Рандом</button>
+    </div>
+
+    <div id="content"></div>
+
+    <p class="footer">© 2024 DOTA 2 META // BLOOD AND TEARS</p>
+
+    <script>
+        const heroes = {
+            // ... ТУТ ВСЕ ТВОИ ГЕРОИ (ОНИ НЕ ИЗМЕНИЛИСЬ) ...
+            marci: { title: "Marci: топ мид (про-мета)", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/marci.png", intro: "Marci — универсальный герой. В про-мете часто играется на миду или как агрессивный роумер. Благодаря своей мобильности она может как спасать союзников, так и инициировать драки.", pros: "Сильный лейнинг, мощный урон с руки, отличная мобильность.", cons: "Требует знания позиционирования, слабый фарм на ранних стадиях.", build: ["Старт: 2 ветки, танго, кольцо защиты (для Хелма).", "Ранняя игра: Phase Boots, Helm of the Iron Will.", "Мид: BKB, Basher.", "Лейт: Satanic, Aghanim's Scepter."], skills: ["1 ур: 2-й скилл (Отскок)", "2 ур: 1-й скилл (Прыжок)", "3 ур: 3-й скилл (Бафф)", "4 ур: 1-й скилл", "5 ур: 1-й скилл (Максим)", "6 ур: Ульта", "7 ур: 3-й скилл", "8 ур: 3-й скилл (Максим)", "9 ур: 2-й скилл", "10 ур: Талант на урон", "11-14 ур: Ульта и таланты"] },
+            invoker: { title: "Invoker: повелитель стихий (Miracle)", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/invoker.png", intro: "Инвокер — самый сложный герой.", pros: "Огромный потенциал.", cons: "Сложный.", build: ["Старт: 2 ветки, танго, фаери файр.", "Ранняя игра: Hand of Midas, Boots of Travel.", "Мид: Aghanim's Scepter, Black King Bar.", "Лейт: Octarine Core, Refresher Orb."], skills: ["1 ур: Quas", "2 ур: Wex", "3 ур: Exort", "4 ур: Exort", "5 ур: Exort", "6 ур: Exort", "7 ур: Exort (Максим Exort)", "8 ур: Quas/Wex по ситуации", "9 ур: Quas/Wex", "10 ур: Талант", "11-14 ур: Докачиваем Quas/Wex + таланты"] },
+            morphling: { title: "Morphling: водяной (Yatoro)", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/morphling.png", intro: "Морфлинг — уникальный керри.", pros: "Отличная выживаемость.", cons: "Сложный.", build: ["Старт: Slippers, танго, ветки.", "Ранняя игра: Power Treads, Dragon Lance.", "Мид: Ethereal Blade, Black King Bar.", "Лейт: Eye of Skadi, Satanic."], skills: ["1 ур: 1-й скилл (Волна)", "2 ур: 2-й скилл (Адаптация)", "3 ур: 1-й скилл", "4 ур: 2-й скилл", "5 ур: 1-й скилл", "6 ур: Ульта", "7 ур: 1-й скилл (Максим)", "8 ур: 2-й скилл (Максим)", "9 ур: 3-й скилл", "10 ур: Талант", "11-14 ур: Ульта и таланты"] },
+            axe: { title: "Axe: мясник (Ceb)", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/axe.png", intro: "Акс — это танк-инициатор.", pros: "Отличный инициатор.", cons: "Зависит от позиции.", build: ["Старт: 2 ветки, танго, Ring of Protection.", "Ранняя игра: Vanguard, Blink Dagger.", "Мид: Blade Mail, Black King Bar.", "Лейт: Aghanim's Scepter, Heart of Tarrasque."], skills: ["1 ур: 3-й скилл (Пассивка)", "2 ур: 1-й скилл (Насмешка)", "3 ур: 2-й скилл (Вращение)", "4 ур: 1-й скилл", "5 ур: 1-й скилл (Максим)", "6 ур: Ульта", "7 ур: 2-й скилл", "8 ур: 2-й скилл (Максим)", "9 ур: 3-й скилл", "10 ур: Талант", "11-14 ур: Ульта и таланты"] },
+            huskar: { title: "Huskar: копейщик (про-мета)", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/huskar.png", intro: "Хускар — агрессивный герой.", pros: "Сильный на линии.", cons: "Уязвим к контролю.", build: ["Старт: 2 ветки, танго, Gauntlets of Strength.", "Ранняя игра: Armlet of Mordiggian, Phase Boots.", "Мид: Black King Bar, Aghanim's Scepter.", "Лейт: Satanic, Heart of Tarrasque."], skills: ["1 ур: 2-й скилл (Огненные стрелы)", "2 ур: 3-й скилл (Регенерация)", "3 ур: 1-й скилл (Прыжок)", "4 ур: 3-й скилл", "5 ур: 3-й скилл (Максим)", "6 ур: Ульта", "7 ур: 2-й скилл", "8 ур: 2-й скилл (Максим)", "9 ур: 1-й скилл", "10 ур: Талант", "11-14 ур: Ульта и таланты"] },
+            sven: { title: "Sven: рыцарь (про-мета)", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/sven.png", intro: "Свен — керри.", pros: "Огромный урон.", cons: "Уязвим к контролю.", build: ["Старт: Quelling Blade, Slippers, танго.", "Ранняя игра: Mask of Madness, Power Treads.", "Мид: Echo Sabre, Black King Bar.", "Лейт: Daedalus, Satanic."], skills: ["1 ур: 1-й скилл (Удар)", "2 ур: 2-й скилл (Щит)", "3 ур: 3-й скилл (Пассивка)", "4 ур: 3-й скилл", "5 ур: 3-й скилл (Максим)", "6 ур: Ульта", "7 ур: 1-й скилл", "8 ур: 1-й скилл (Максим)", "9 ур: 2-й скилл", "10 ур: Талант", "11-14 ур: Ульта и таланты"] },
+            ursa: { title: "Ursa: медведь (про-мета)", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/ursa.png", intro: "Урса — агрессивный керри.", pros: "Огромный урон.", cons: "Уязвим к контролю.", build: ["Старт: Quelling Blade, Slippers, танго.", "Ранняя игра: Phase Boots, Blink Dagger.", "Мид: Diffusal Blade, Black King Bar.", "Лейт: Abyssal Blade, Satanic."], skills: ["1 ур: 1-й скилл (Удар)", "2 ур: 2-й скилл (Ярость)", "3 ур: 3-й скилл (Пассивка)", "4 ур: 2-й скилл", "5 ур: 2-й скилл (Максим)", "6 ур: Ульта", "7 ур: 1-й скилл", "8 ур: 1-й скилл (Максим)", "9 ур: 3-й скилл", "10 ур: Талант", "11-14 ур: Ульта и таланты"] },
+            medusa: { title: "Medusa: горгона (Yatoro)", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/medusa.png", intro: "Медуза — керри.", pros: "Лучший лейт.", cons: "Слабая на линии.", build: ["Старт: Wraith Band, танго.", "Ранняя игра: Power Treads, Manta Style.", "Мид: Eye of Skadi, Black King Bar.", "Лейт: Butterfly, Satanic."], skills: ["1 ур: 1-й скилл (Змеи)", "2 ур: 2-й скилл (Щит)", "3 ур: 3-й скилл (Пассивка)", "4 ур: 2-й скилл", "5 ур: 2-й скилл (Максим)", "6 ур: Ульта", "7 ур: 1-й скилл", "8 ур: 1-й скилл (Максим)", "9 ур: 3-й скилл", "10 ур: Талант", "11-14 ур: Ульта и таланты"] },
+            templar_assassin: { title: "Templar Assassin: убийца", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/templar_assassin.png", intro: "ТА — керри.", pros: "Огромный урон.", cons: "Хрупкая.", build: ["Старт: Slippers, танго, ветки.", "Ранняя игра: Power Treads, Blink Dagger.", "Мид: Desolator, Black King Bar.", "Лейт: Daedalus, Butterfly."], skills: ["1 ур: 1-й скилл (Копьё)", "2 ур: 2-й скилл (Щит)", "3 ур: 3-й скилл (Пассивка)", "4 ур: 1-й скилл", "5 ур: 1-й скилл (Максим)", "6 ур: Ульта", "7 ур: 2-й скилл", "8 ур: 2-й скилл (Максим)", "9 ур: 3-й скилл", "10 ур: Талант", "11-14 ур: Ульта и таланты"] },
+            bristleback: { title: "Bristleback: свин", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/bristleback.png", intro: "Бристл — танк.", pros: "Отличная выживаемость.", cons: "Уязвим к чистому урону.", build: ["Старт: 2 ветки, танго, Ring of Protection.", "Ранняя игра: Vanguard, Phase Boots.", "Мид: Aghanim's Scepter, Black King Bar.", "Лейт: Heart of Tarrasque, Shiva's Guard."], skills: ["1 ур: 1-й скилл (Гвозди)", "2 ур: 2-й скилл (Слизь)", "3 ур: 3-й скилл (Пассивка)", "4 ур: 1-й скилл", "5 ур: 1-й скилл (Максим)", "6 ур: Ульта", "7 ур: 2-й скилл", "8 ур: 2-й скилл (Максим)", "9 ур: 3-й скилл", "10 ур: Талант", "11-14 ур: Ульта и таланты"] },
+            kez: { title: "Kez", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/kez.png", intro: "Кез — ловкий убийца.", pros: "Урон.", cons: "Хрупкий.", build: ["Старт: Slippers, танго.", "Ранняя игра: Power Treads, Diffusal Blade.", "Мид: Echo Sabre, BKB.", "Лейт: Abyssal Blade, Butterfly."], skills: ["1 ур: 1-й скилл", "2 ур: 2-й скилл", "3 ур: 3-й скилл", "4 ур: 2-й скилл", "5 ур: 2-й скилл (Максим)", "6 ур: Ульта", "7 ур: 1-й скилл", "8 ур: 1-й скилл (Максим)", "9 ур: 3-й скилл", "10 ур: Талант", "11-14 ур: Ульта и таланты"] },
+            beastmaster: { title: "Beastmaster", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/beastmaster.png", intro: "Бистмастер.", pros: "Пуш.", cons: "АоЕ.", build: ["Старт: Ring of Basilius, танго.", "Ранняя игра: Helm of the Dominator, Phase Boots.", "Мид: Aghanim's Scepter, Vladmir's Offering.", "Лейт: Assault Cuirass, BKB."], skills: ["1 ур: 1-й скилл", "2 ур: 2-й скилл", "3 ур: 3-й скилл", "4 ур: 1-й скилл", "5 ур: 1-й скилл (Максим)", "6 ур: Ульта", "7 ур: 2-й скилл", "8 ур: 2-й скилл (Максим)", "9 ур: 3-й скилл", "10 ур: Талант", "11-14 ур: Ульта и таланты"] },
+            oracle: { title: "Oracle", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/oracle.png", intro: "Оракл.", pros: "Спасение.", cons: "Хрупкий.", build: ["Старт: Observer Ward, танго.", "Ранняя игра: Tranquil Boots, Magic Wand.", "Мид: Aether Lens, Force Staff.", "Лейт: Aghanim's Shard, Glimmer Cape, Aghanim's Scepter."], skills: ["1 ур: 3-й скилл", "2 ур: 1-й скилл", "3 ур: 2-й скилл", "4 ур: 3-й скилл", "5 ур: 3-й скилл (Максим)", "6 ур: Ульта", "7 ур: 1-й скилл", "8 ур: 1-й скилл (Максим)", "9 ур: 2-й скилл", "10 ур: Талант", "11-14 ур: Ульта и таланты"] },
+            pudge: { title: "Pudge", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/pudge.png", intro: "Пудж.", pros: "Урон.", cons: "Медленный.", build: ["Старт: 2 ветки, танго, Ring of Protection.", "Ранняя игра: Soul Ring, Phase Boots.", "Мид: Blink Dagger, Aghanim's Scepter.", "Лейт: Blink, BKB, Heart."], skills: ["1 ур: 1-й скилл", "2 ур: 3-й скилл", "3 ур: 3-й скилл", "4 ур: 3-й скилл (Максим)", "5 ур: 1-й скилл", "6 ур: Ульта", "7 ур: 1-й скилл (Максим)", "8 ур: 2-й скилл", "9 ур: 2-й скилл", "10 ур: Талант", "11-14 ур: Ульта и таланты"] },
+            antimage: { title: "Anti-Mage", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/antimage.png", intro: "Антимаг.", pros: "Фарм.", cons: "Слабый лейн.", build: ["Старт: Quelling Blade, Slippers, танго.", "Ранняя игра: Battle Fury, Power Treads.", "Мид: Manta Style, Basher.", "Лейт: Abyssal Blade, Butterfly, Heart."], skills: ["1 ур: 1-й скилл", "2 ур: 2-й скилл", "3 ур: 1-й скилл", "4 ур: 2-й скилл", "5 ур: 1-й скилл", "6 ур: Ульта", "7 ур: 1-й скилл (Максим)", "8 ур: 2-й скилл (Максим)", "9 ур: 3-й скилл", "10 ур: Талант", "11-14 ур: Ульта и таланты"] },
+            sniper: { title: "Sniper", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/sniper.png", intro: "Снайпер.", pros: "Дальность.", cons: "Хрупкий.", build: ["Старт: Wraith Band, танго.", "Ранняя игра: Power Treads, Dragon Lance.", "Мид: Maelstrom, Manta Style.", "Лейт: Hurricane Pike, Daedalus, BKB."], skills: ["1 ур: 1-й скилл", "2 ур: 2-й скилл", "3 ур: 1-й скилл", "4 ур: 2-й скилл", "5 ур: 1-й скилл", "6 ур: Ульта", "7 ур: 1-й скилл (Максим)", "8 ур: 3-й скилл", "9 ур: 3-й скилл", "10 ур: Талант", "11-14 ур: Ульта и таланты"] },
+            legion: { title: "Legion", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/legion_commander.png", intro: "Легионка.", pros: "Урон.", cons: "БКБ.", build: ["Старт: 2 ветки, танго, Quelling Blade.", "Ранняя игра: Phase Boots, Blink Dagger.", "Мид: Blade Mail, BKB.", "Лейт: Aghanim's Scepter, Assault Cuirass."], skills: ["1 ур: 1-й скилл", "2 ур: 2-й скилл", "3 ур: 1-й скилл", "4 ур: 2-й скилл", "5 ур: 1-й скилл", "6 ур: Ульта", "7 ур: 1-й скилл (Максим)", "8 ур: 2-й скилл (Максим)", "9 ур: 3-й скилл", "10 ур: Талант", "11-14 ур: Ульта и таланты"] },
+            pa: { title: "PA", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/phantom_assassin.png", intro: "ПА.", pros: "Урон.", cons: "Удача.", build: ["Старт: Slippers, танго, ветки.", "Ранняя игра: Battle Fury, Power Treads.", "Мид: Desolator, BKB.", "Лейт: Abyssal Blade, Satanic, Butterfly."], skills: ["1 ур: 1-й скилл", "2 ур: 2-й скилл", "3 ур: 1-й скилл", "4 ур: 2-й скилл", "5 ур: 1-й скилл", "6 ур: Ульта", "7 ур: 1-й скилл (Максим)", "8 ур: 2-й скилл (Максим)", "9 ур: 3-й скилл", "10 ур: Талант", "11-14 ур: Ульта и таланты"] },
+            juggernaut: { title: "Juggernaut", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/juggernaut.png", intro: "Джаггернаут.", pros: "Неуязвимость.", cons: "Контроль.", build: ["Старт: Slippers, танго, ветки.", "Ранняя игра: Phase Boots, Maelstrom.", "Мид: Manta Style, Aghanim's Scepter.", "Лейт: Abyssal Blade, Butterfly."], skills: ["1 ур: 1-й скилл", "2 ур: 3-й скилл", "3 ур: 1-й скилл", "4 ур: 3-й скилл", "5 ур: 1-й скилл", "6 ур: Ульта", "7 ур: 1-й скилл (Максим)", "8 ур: 3-й скилл (Максим)", "9 ур: 2-й скилл", "10 ур: Талант", "11-14 ур: Ульта и таланты"] },
+            crystal_maiden: { title: "CM", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/crystal_maiden.png", intro: "Кристалка.", pros: "Аура.", cons: "Хрупкая.", build: ["Старт: Observer Ward, танго.", "Ранняя игра: Tranquil Boots, Magic Wand.", "Мид: Glimmer Cape, Force Staff.", "Лейт: Aghanim's Scepter, BKB."], skills: ["1 ур: 1-й скилл", "2 ур: 3-й скилл", "3 ур: 2-й скилл", "4 ур: 1-й скилл", "5 ур: 1-й скилл (Максим)", "6 ур: Ульта", "7 ур: 2-й скилл", "8 ур: 2-й скилл (Максим)", "9 ур: 3-й скилл", "10 ур: Талант", "11-14 ур: Ульта и таланты"] },
+            earthshaker: { title: "Earthshaker", img: "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/earthshaker.png", intro: "Шейкер.", pros: "АоЕ.", cons: "Слабый лейн.", build: ["Старт: 2 ветки, танго, Ring of Protection.", "Ранняя игра: Arcane Boots, Blink Dagger.", "Мид: Aghanim's S
